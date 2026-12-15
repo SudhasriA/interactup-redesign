@@ -27,6 +27,7 @@ import { StartupNutrientsPortal } from './components/StartupNutrientsPortal';
 import { NeuralynFinalCtaAndFooter } from './components/neuralyn/NeuralynFinalCtaAndFooter';
 import { ModalsAndPortals } from './components/ModalsAndPortals';
 import ColorBends from './components/ColorBends';
+import { IntroSplash } from './components/IntroSplash';
 
 export function App() {
   const [theme, setTheme] = useState<'night' | 'day'>(() => {
@@ -117,6 +118,7 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <IntroSplash theme={theme} />
       <div className="relative min-h-screen text-[var(--ink)] selection:bg-[#2F3245] selection:text-white">
         {/* Smoothly flowing Silk Background (fallback + base) */}
         <div className="silk-bg" aria-hidden="true" />
