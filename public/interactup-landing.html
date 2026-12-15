@@ -1,0 +1,1154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InteractUp — Free Global Public Speaking, Leadership &amp; Live Projects Community</title>
+  <meta name="description" content="A 100% free global public speaking & leadership community built for students across every discipline, working professionals, and founders." />
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --surface: #f5f5f2;
+      --surface-raised: #fafaf7;
+      --surface-pure: #ffffff;
+      --surface-hover: #e7e7e1;
+      --ink: #171717;
+      --ink-muted: rgba(38, 35, 35, 0.70);
+      --ink-faint: rgba(38, 35, 35, 0.50);
+      --border-light: #e8e7e6;
+      --border-outline: rgba(38, 35, 35, 0.08);
+      --brand-violet: #5b21b6;
+      --brand-violet-soft: rgba(91, 33, 182, 0.08);
+      --brand-emerald: #065f46;
+      --brand-emerald-soft: rgba(6, 95, 70, 0.08);
+      --brand-amber: #ea580c;
+      --shadow-raised: 0 2px 1px #ffffff inset, 0 0 0 1px rgba(38, 35, 35, 0.08), 0 4px 8px rgba(0,0,0,0.03), 0 9px 12px rgba(0,0,0,0.02);
+      --shadow-hover: 0 2px 1px #ffffff inset, 0 0 0 1px rgba(38, 35, 35, 0.14), 0 8px 20px rgba(0,0,0,0.06), 0 18px 32px rgba(0,0,0,0.04);
+      --shadow-cta-dark: 0 0 0 1px rgba(64,64,64,0.12), inset 0 2px 0 rgba(255,255,255,0.24), inset 0 -0.5px 2px rgba(0,0,0,0.25), 0 2px 8px rgba(0,0,0,0.04), 0 3px 4px rgba(0,0,0,0.16);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-display: "Plus Jakarta Sans", "Inter", sans-serif;
+      --font-serif: "Instrument Serif", Georgia, serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--font-sans);
+      background-color: var(--surface);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--surface);
+      color: var(--ink);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    section[id] { scroll-margin-top: 84px; }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .container-wide { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .container-main { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .container-narrow { max-width: 680px; margin: 0 auto; padding: 0 24px; text-align: center; }
+
+    .font-mono-tab { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+    .editorial-h2 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.2vw, 40px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin: 0 0 14px;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+    .editorial-h2 .muted { color: var(--ink-faint); }
+    .editorial-lead {
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      margin: 0 auto;
+      max-width: 580px;
+    }
+
+    .card-raised {
+      background-color: var(--surface-raised);
+      border-radius: 18px;
+      box-shadow: var(--shadow-raised);
+      transition: transform 0.25s cubic-bezier(0.23,1,0.32,1), box-shadow 0.25s cubic-bezier(0.23,1,0.32,1);
+    }
+    .card-interactive:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 41px;
+      padding: 0 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 0;
+      cursor: pointer;
+      transition: transform 0.16s cubic-bezier(0.23,1,0.32,1), filter 0.16s ease, background-color 0.16s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-dark { background: linear-gradient(180deg, #4f4f4f 0%, #202020 100%); color: #fff; box-shadow: var(--shadow-cta-dark); }
+    .btn-dark:hover { filter: brightness(1.08); }
+    .btn-white { background: #fff; color: #171717; box-shadow: 0 0 0 1px var(--border-outline), 0 2px 6px rgba(0,0,0,0.06); }
+    .btn-white:hover { background: #f2f2ef; }
+    .btn-frosted-dark { background: rgba(32,32,30,0.58); color: #fff; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 0 0 1px rgba(255,255,255,0.22); }
+    .btn-frosted-dark:hover { background: rgba(20,20,18,0.72); }
+
+    .frosted-card {
+      background: rgba(255,255,255,0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.5), 0 8px 24px rgba(12,34,58,0.12);
+    }
+
+    /* ================= HEADER ================= */
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 60;
+      padding: 16px 0;
+      transition: background-color 0.25s ease, padding 0.25s ease, border-color 0.25s ease;
+    }
+    .site-header.scrolled {
+      background: rgba(245, 245, 242, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-light);
+      padding: 12px 0;
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand-link { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .brand-link img { width: 28px; height: 28px; border-radius: 7px; object-fit: contain; background: #fff; padding: 2px; }
+    .brand-wordmark { font-family: var(--font-serif); font-size: 26px; line-height: 1; color: #fff; transition: color 0.25s ease; }
+    .site-header.scrolled .brand-wordmark { color: var(--ink); }
+
+    .nav-links { display: flex; align-items: center; gap: 6px; }
+    .nav-link {
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.95);
+      background: rgba(255,255,255,0.16);
+      backdrop-filter: blur(14px);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .nav-link:hover { background: rgba(255,255,255,0.28); }
+    .site-header.scrolled .nav-link { color: var(--ink-muted); background: transparent; backdrop-filter: none; }
+    .site-header.scrolled .nav-link:hover { color: var(--ink); background: var(--surface-hover); }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .mobile-menu-btn {
+      display: none;
+      width: 40px; height: 40px;
+      border-radius: 8px;
+      border: 0;
+      align-items: center; justify-content: center;
+      cursor: pointer;
+      background: rgba(255,255,255,0.22);
+      color: #fff;
+      backdrop-filter: blur(14px);
+    }
+    .site-header.scrolled .mobile-menu-btn {
+      background: var(--surface-raised);
+      color: var(--ink);
+      box-shadow: 0 0 0 1px var(--border-outline);
+    }
+
+    .mobile-drawer {
+      position: fixed; inset: 0; z-index: 100;
+      background: var(--surface);
+      padding: 24px;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer-links { display: flex; flex-direction: column; gap: 12px; margin: auto 0; }
+    .mobile-drawer-links a { font-family: var(--font-display); font-size: 24px; font-weight: 500; padding: 4px 0; }
+
+    /* ================= HERO ================= */
+    .hero {
+      position: relative;
+      min-height: 860px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      user-select: none;
+    }
+    .hero-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(100deg, rgba(11,22,36,0.56) 0%, rgba(11,22,36,0.28) 46%, rgba(11,22,36,0.08) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      flex: 1;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding-top: 132px; padding-bottom: 36px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr);
+      gap: 32px;
+      align-items: end;
+      margin: auto 0;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 12px; border-radius: 9999px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      backdrop-filter: blur(12px);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em;
+      margin-bottom: 18px;
+    }
+    .hero-dot { width: 7px; height: 7px; border-radius: 9999px; background: #34d399; }
+    .hero-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 3.6vw, 46px);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #fff;
+      max-width: 590px;
+      margin: 0 0 18px;
+      text-shadow: 0 1px 10px rgba(12,34,58,0.28);
+      text-wrap: balance;
+    }
+    .hero-desc {
+      font-size: 16px; line-height: 1.55;
+      color: rgba(255,255,255,0.92);
+      max-width: 540px;
+      margin: 0 0 26px;
+      text-shadow: 0 1px 6px rgba(12,34,58,0.25);
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .hero-labels { display: flex; flex-wrap: wrap; gap: 10px 20px; font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.9); }
+
+    .hero-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+    .notif-card {
+      width: 100%; max-width: 345px;
+      border-radius: 14px; padding: 10px 14px;
+      display: flex; align-items: center; gap: 12px;
+      color: #171717;
+    }
+    .notif-card img { width: 32px; height: 32px; border-radius: 8px; background: #fff; padding: 2px; flex-shrink: 0; }
+    .notif-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .notif-title { font-size: 13px; font-weight: 600; margin: 0; }
+    .notif-meta { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--brand-emerald); }
+    .notif-sub { font-size: 12px; color: rgba(38,35,35,0.75); margin: 2px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .spark-card { width: 100%; max-width: 345px; border-radius: 14px; padding: 10px 14px; color: #171717; }
+    .hero-anchor-wrap { display: flex; justify-content: center; padding-top: 28px; }
+    .hero-anchor {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 16px; border-radius: 9999px;
+      background: rgba(255,255,255,0.95); color: #171717;
+      font-size: 12px; font-weight: 600;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    }
+
+    /* Pixel-Mosaic Checkerboard Dissolve */
+    .pixel-dissolve { position: relative; z-index: 3; width: 100%; overflow: hidden; pointer-events: none; }
+    .pixel-row { display: grid; grid-template-columns: repeat(24, 1fr); width: 100%; }
+    .pixel-cell { height: 18px; }
+
+    /* ================= SECTIONS ================= */
+    .section-pad { padding: 88px 0; }
+    .section-border { border-top: 1px solid var(--border-light); }
+
+    /* Dashboard Window */
+    .mac-window { background: var(--surface-pure); border-radius: 18px; box-shadow: var(--shadow-raised); overflow: hidden; margin-top: 44px; }
+    .mac-topbar { display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; background: var(--surface-raised); border-bottom: 1px solid var(--border-light); }
+    .mac-dots { display: flex; gap: 6px; }
+    .mac-dots span { width: 10px; height: 10px; border-radius: 9999px; }
+    .mac-split { display: grid; grid-template-columns: 230px 1fr; min-height: 480px; }
+    .mac-sidebar { background: var(--surface-raised); border-right: 1px solid var(--border-light); padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
+    .mac-nav-btn {
+      width: 100%; text-align: left;
+      padding: 8px 10px; border-radius: 8px; border: 0;
+      background: transparent; color: var(--ink-muted);
+      font-size: 12px; font-weight: 500; cursor: pointer;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .mac-nav-btn.active { background: #fff; color: var(--ink); box-shadow: 0 0 0 1px var(--border-light); }
+    .mac-main { padding: 24px; }
+    .metric-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0; }
+    .metric-tile { background: var(--surface-raised); border: 1px solid var(--border-light); border-radius: 12px; padding: 14px; }
+    .charts-2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .strip-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 40px; font-size: 14px; color: var(--ink-muted); }
+    .strip-3 strong { color: var(--ink); }
+
+    /* Three-Step Accordion */
+    .journey-wrap { max-width: 1360px; margin: 40px auto 0; padding: 0 20px; }
+    .journey-row { display: flex; gap: 10px; height: 540px; }
+    .journey-panel {
+      position: relative; border-radius: 12px; overflow: hidden;
+      cursor: pointer; flex: 1 1 0%;
+      transition: flex-grow 0.75s cubic-bezier(0.65, 0, 0.25, 1);
+      display: flex; flex-direction: column; justify-content: space-between; padding: 24px;
+    }
+    .journey-panel.active { flex-grow: 4; }
+    .journey-panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .journey-scrim { position: absolute; inset: 0; background: rgba(0,0,0,0.52); transition: background 0.4s ease; }
+    .journey-panel.active .journey-scrim { background: linear-gradient(180deg, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0.52) 50%, rgba(0,0,0,0.82) 100%); }
+    .journey-pill { position: relative; z-index: 2; display: inline-block; padding: 6px 14px; border-radius: 9999px; font-size: 12px; font-weight: 600; background: rgba(32,32,30,0.65); color: #fff; backdrop-filter: blur(12px); width: fit-content; }
+    .journey-panel.active .journey-pill { background: #fff; color: #171717; }
+    .journey-body { position: relative; z-index: 2; display: none; max-width: 420px; color: #fff; }
+    .journey-panel.active .journey-body { display: block; }
+    .journey-prompt {
+      position: relative; z-index: 2; display: none;
+      align-items: center; justify-content: space-between; gap: 12px;
+      padding: 8px 10px 8px 16px; border-radius: 9999px; max-width: 420px;
+      color: #171717; font-size: 12px; font-weight: 500;
+    }
+    .journey-panel.active .journey-prompt { display: flex; }
+
+    /* Stats Grid */
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 44px; }
+    .stat-box { padding: 22px; display: flex; flex-direction: column; justify-content: space-between; min-height: 112px; }
+    .stat-val { font-family: var(--font-display); font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+    .stat-lbl { font-size: 13px; color: var(--ink-muted); margin-top: 6px; }
+
+    /* Live Projects Workspace */
+    .lp-workspace { padding: 26px; margin-top: 40px; }
+    .lp-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px; align-items: stretch; }
+    .lp-tracks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
+    .lp-track-btn {
+      text-align: left; padding: 16px; border-radius: 14px; border: 0;
+      background: var(--surface-raised); box-shadow: var(--shadow-raised);
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .lp-track-btn.active { background: #fff; box-shadow: 0 0 0 2px var(--brand-violet), 0 6px 16px rgba(91,33,182,0.08); }
+
+    /* Bento 2+1 / 1+2 / 2+1 */
+    .filter-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 32px 0 40px; }
+    .filter-pill {
+      padding: 8px 16px; border-radius: 9999px; font-size: 12px; font-weight: 600;
+      border: 1px solid var(--border-light); background: var(--surface-raised); color: var(--ink-muted); cursor: pointer;
+    }
+    .filter-pill.active { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+
+    .bento-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .bento-card { padding: 24px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
+    .bento-wide { grid-column: span 2; }
+    .bento-frame { border-radius: 14px; background: var(--surface); border: 1px solid var(--border-light); padding: 12px; margin-top: 16px; }
+    .bento-img-wrap { position: relative; border-radius: 10px; overflow: hidden; height: 210px; }
+    .bento-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .bento-card:hover .bento-img-wrap img { transform: scale(1.03); }
+
+    .dir-card { margin-top: 28px; padding: 26px; }
+    .dir-row {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 16px 10px; border: 0; border-bottom: 1px solid var(--border-light);
+      background: transparent; text-align: left; cursor: pointer;
+    }
+    .dir-row:last-child { border-bottom: 0; }
+    .dir-row:hover { background: var(--surface); border-radius: 10px; }
+
+    /* Campus & FAQ */
+    .campus-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 28px; margin-top: 40px; padding: 28px; }
+    .campus-step {
+      width: 100%; text-align: left; padding: 12px 14px; border-radius: 10px;
+      border: 1px solid var(--border-light); background: var(--surface); color: var(--ink-muted);
+      font-size: 13px; font-weight: 600; cursor: pointer; display: flex; gap: 10px;
+    }
+    .campus-step.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .faq-item { overflow: hidden; margin-bottom: 12px; }
+    .faq-btn {
+      width: 100%; padding: 20px 22px; border: 0; background: transparent;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      text-align: left; cursor: pointer; font-family: var(--font-display); font-size: 16px; font-weight: 600; color: var(--ink);
+    }
+    .faq-ans { display: none; padding: 0 22px 20px; font-size: 14px; color: var(--ink-muted); border-top: 1px solid var(--border-light); padding-top: 14px; }
+    .faq-item.open .faq-ans { display: block; }
+
+    /* Footer */
+    .scenic-footer {
+      position: relative; min-height: 500px;
+      display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+    }
+    .scenic-footer-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .scenic-footer-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.48) 100%); }
+    .footer-wordmark {
+      position: relative; z-index: 2; text-align: center;
+      font-family: var(--font-serif);
+      font-size: clamp(64px, 12vw, 158px);
+      line-height: 1; color: rgba(255,255,255,0.42);
+      user-select: none; pointer-events: none; margin: auto 0;
+      -webkit-mask-image: repeating-linear-gradient(0deg,#000 0 6px,transparent 6px 8px), repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 8px);
+      mask-image: repeating-linear-gradient(0deg,#000 0 6px,transparent 6px 8px), repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 8px);
+    }
+    .footer-bar {
+      position: relative; z-index: 2;
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px;
+      padding-bottom: 32px; color: #fff;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; font-size: 12px; font-weight: 500; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 120;
+      background: rgba(0,0,0,0.62); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: var(--surface-raised); border-radius: 18px; max-width: 640px; width: 100%; padding: 28px; box-shadow: 0 24px 48px rgba(0,0,0,0.22); max-height: 90vh; overflow-y: auto; }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.23,1,0.32,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .journey-panel, .card-raised, .btn { transition: none !important; animation: none !important; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 960px) {
+      .nav-links, .header-cta-desktop { display: none; }
+      .mobile-menu-btn { display: inline-flex; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-stack { align-items: flex-start; }
+      .mac-split { grid-template-columns: 1fr; }
+      .mac-sidebar { border-right: 0; border-bottom: 1px solid var(--border-light); }
+      .metric-4 { grid-template-columns: repeat(2, 1fr); }
+      .charts-2, .strip-3, .lp-grid, .lp-tracks, .bento-grid, .campus-grid { grid-template-columns: 1fr; }
+      .bento-wide { grid-column: span 1; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .journey-row { flex-direction: column; height: auto; }
+      .journey-panel { min-height: 180px; flex: none; }
+      .journey-panel.active { min-height: 360px; }
+    }
+    @media (max-width: 540px) {
+      .pixel-row { grid-template-columns: repeat(12, 1fr); }
+      .pixel-cell:nth-child(n+13) { display: none; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .hero-h1 { font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. NAVIGATION -->
+  <header class="site-header" id="site-header">
+    <div class="container-wide header-inner">
+      <a href="#top" class="brand-link">
+        <img src="assets/images/logo.png" alt="InteractUp Official Logo" />
+        <span class="brand-wordmark">InteractUp</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#community-purpose" class="nav-link">Community</a>
+        <a href="#impact-stats" class="nav-link">Impact</a>
+        <a href="#projects" class="nav-link">Live Projects</a>
+        <a href="#initiatives" class="nav-link">Initiatives</a>
+        <a href="#ecosystem" class="nav-link">Campus Chapters</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener noreferrer" class="btn btn-white header-cta-desktop" id="header-cta">
+          Join Community &rarr;
+        </a>
+        <button type="button" class="mobile-menu-btn" id="open-drawer" aria-label="Open Navigation Menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="assets/images/logo.png" alt="InteractUp" style="width:28px;height:28px;border-radius:7px;" />
+        <span style="font-family:var(--font-serif);font-size:24px;">InteractUp</span>
+      </div>
+      <button type="button" id="close-drawer" aria-label="Close Menu" style="width:40px;height:40px;border-radius:10px;border:1px solid var(--border-light);background:var(--surface-raised);cursor:pointer;">&#10005;</button>
+    </div>
+    <nav class="mobile-drawer-links">
+      <a href="#community-purpose" class="drawer-link">Community</a>
+      <a href="#impact-stats" class="drawer-link">Impact</a>
+      <a href="#projects" class="drawer-link">Live Projects</a>
+      <a href="#initiatives" class="drawer-link">Initiatives</a>
+      <a href="#ecosystem" class="drawer-link">Campus Chapters</a>
+    </nav>
+    <a href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener noreferrer" class="btn btn-dark" style="width:100%;">Join Official WhatsApp</a>
+  </div>
+
+  <!-- 2. HERO -->
+  <section class="hero" id="top">
+    <img src="assets/scenes/hero-community.jpg" alt="InteractUp students collaborating in daylight campus hub" class="hero-bg" />
+    <div class="hero-scrim" aria-hidden="true"></div>
+
+    <div class="container-wide hero-content">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-eyebrow">
+            <span class="hero-dot"></span>
+            <span>GLOBAL &amp; PAN-INDIA ECOSYSTEM &bull; 6,000+ MEMBERS &bull; 45+ CAMPUSES</span>
+          </div>
+          <h1 class="hero-h1">YOU DON'T HAVE TO BE GREAT TO START, BUT YOU HAVE TO START TO BE GREAT.</h1>
+          <p class="hero-desc">
+            A 100% free global public speaking &amp; leadership community built for students across every discipline (Engineering, Medical, Law, Management, Commerce, Arts &amp; Sciences), working professionals, and founders to conquer stage fear, execute live industry projects, and connect worldwide.
+          </p>
+          <div class="hero-ctas">
+            <a href="#initiatives" class="btn btn-white">Explore Initiatives &rarr;</a>
+            <a href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener noreferrer" class="btn btn-frosted-dark">Join Official WhatsApp</a>
+          </div>
+          <div class="hero-labels">
+            <span>For Students &mdash; Free Clubs &amp; Debates</span>
+            <span>For Colleges &mdash; Campus Chapters</span>
+            <span>Live Projects &mdash; Pan-India Execution</span>
+          </div>
+        </div>
+
+        <div class="hero-stack">
+          <div class="frosted-card notif-card">
+            <img src="assets/images/logo.png" alt="" />
+            <div style="min-width:0;flex:1;">
+              <div class="notif-top"><p class="notif-title">6,000+ Members</p><span class="notif-meta">45+ Campuses</span></div>
+              <p class="notif-sub">Students across all academic disciplines</p>
+            </div>
+          </div>
+          <div class="frosted-card notif-card">
+            <img src="assets/images/logo.png" alt="" />
+            <div style="min-width:0;flex:1;">
+              <div class="notif-top"><p class="notif-title">Pan-India Live Projects</p><span class="notif-meta">6 Tracks</span></div>
+              <p class="notif-sub">Mystery Audits, Research &amp; Brand Activations</p>
+            </div>
+          </div>
+          <div class="frosted-card notif-card">
+            <img src="assets/images/logo.png" alt="" />
+            <div style="min-width:0;flex:1;">
+              <div class="notif-top"><p class="notif-title">Global Meets &amp; Debates</p><span class="notif-meta">100% Free</span></div>
+              <p class="notif-sub">Weekly Fluency Batches &amp; International Summits</p>
+            </div>
+          </div>
+          <div class="frosted-card spark-card">
+            <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:600;margin-bottom:4px;">
+              <span>Ecosystem Activity (Illustrative)</span>
+              <span class="font-mono-tab" style="color:var(--brand-emerald);">13+ Initiatives</span>
+            </div>
+            <svg viewBox="0 0 280 34" style="width:100%;height:32px;overflow:visible;">
+              <defs><linearGradient id="hSpark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#065f46" stop-opacity="0.22"/><stop offset="100%" stop-color="#065f46" stop-opacity="0"/></linearGradient></defs>
+              <path d="M0 28 C40 25, 65 19, 100 20 C135 21, 165 12, 200 10 C235 8, 260 5, 280 3 L280 34 L0 34 Z" fill="url(#hSpark)"/>
+              <path d="M0 28 C40 25, 65 19, 100 20 C135 21, 165 12, 200 10 C235 8, 260 5, 280 3" fill="none" stroke="#065f46" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="280" cy="3" r="3" fill="#065f46"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-anchor-wrap">
+        <a href="#community-purpose" class="hero-anchor">
+          <span class="hero-dot"></span>
+          <span>See how InteractUp works</span>
+          <span>&darr;</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="pixel-dissolve" id="hero-pixel-dissolve"></div>
+  </section>
+
+  <!-- 3. COMMUNITY AND PURPOSE -->
+  <section class="section-pad reveal" id="community-purpose">
+    <div class="container-narrow">
+      <h2 class="editorial-h2">InteractUp builds your voice,<br /><span class="muted">execution skills and global network.</span></h2>
+      <p class="editorial-lead">Dedicated pathways built to accelerate career readiness, real-world execution, and authentic growth for every student, professional, and builder.</p>
+    </div>
+
+    <div class="container-main">
+      <div class="mac-window">
+        <div class="mac-topbar">
+          <div class="mac-dots">
+            <span style="background:#ff5f57;"></span>
+            <span style="background:#febc2e;"></span>
+            <span style="background:#28c840;"></span>
+          </div>
+          <span class="font-mono-tab" style="font-size:11px;color:var(--ink-faint);">InteractUp Community Workspace &mdash; Illustrative Preview</span>
+          <span class="font-mono-tab" style="font-size:11px;color:var(--brand-emerald);font-weight:600;">45+ Campuses</span>
+        </div>
+
+        <div class="mac-split">
+          <aside class="mac-sidebar">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;padding:4px 8px 14px;">
+                <img src="assets/images/logo.png" alt="" style="width:22px;height:22px;border-radius:6px;" />
+                <span style="font-family:var(--font-serif);font-size:20px;">InteractUp</span>
+              </div>
+              <div id="workspace-nav">
+                <button type="button" class="mac-nav-btn active" data-ws="Home">Home</button>
+                <button type="button" class="mac-nav-btn" data-ws="Community">Community</button>
+                <button type="button" class="mac-nav-btn" data-ws="Competitions">Competitions</button>
+                <button type="button" class="mac-nav-btn" data-ws="Live Projects">Live Projects</button>
+                <button type="button" class="mac-nav-btn" data-ws="Initiatives">Initiatives</button>
+                <button type="button" class="mac-nav-btn" data-ws="Analytics">Analytics</button>
+              </div>
+            </div>
+            <div style="padding:10px;border-radius:10px;background:var(--surface);border:1px solid var(--border-light);font-size:11px;color:var(--ink-muted);">
+              <strong style="color:var(--ink);display:block;margin-bottom:2px;">100% Free Access</strong>
+              Open to all academic streams &amp; working professionals.
+            </div>
+          </aside>
+
+          <div class="mac-main">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+              <div>
+                <h3 style="margin:0;font-family:var(--font-display);font-size:22px;font-weight:600;" id="ws-greeting">Good morning, InteractUp.</h3>
+                <p style="margin:2px 0 0;font-size:13px;color:var(--ink-muted);">Your community is growing. Here is what is happening across your ecosystem.</p>
+              </div>
+              <span class="font-mono-tab" style="font-size:11px;padding:4px 10px;border-radius:9999px;background:var(--surface);border:1px solid var(--border-light);color:var(--ink-faint);">Illustrative Demo</span>
+            </div>
+
+            <div class="metric-4">
+              <div class="metric-tile"><div class="font-mono-tab" style="font-size:20px;font-weight:700;">6,000+</div><div style="font-size:11px;color:var(--ink-muted);">Community Members</div></div>
+              <div class="metric-tile"><div class="font-mono-tab" style="font-size:20px;font-weight:700;">45+</div><div style="font-size:11px;color:var(--ink-muted);">Campus Reach</div></div>
+              <div class="metric-tile"><div class="font-mono-tab" style="font-size:20px;font-weight:700;">13+</div><div style="font-size:11px;color:var(--ink-muted);">Initiatives</div></div>
+              <div class="metric-tile"><div class="font-mono-tab" style="font-size:20px;font-weight:700;">Global</div><div style="font-size:11px;color:var(--ink-muted);">Community Network</div></div>
+            </div>
+
+            <div class="charts-2">
+              <div class="metric-tile">
+                <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;margin-bottom:8px;">
+                  <span>Community Growth (Illustrative)</span>
+                  <span style="color:var(--brand-emerald);">Pan-India</span>
+                </div>
+                <svg viewBox="0 0 340 108" style="width:100%;height:112px;">
+                  <line x1="24" y1="20" x2="332" y2="20" stroke="#e8e7e6" stroke-dasharray="3 3"/>
+                  <line x1="24" y1="55" x2="332" y2="55" stroke="#e8e7e6" stroke-dasharray="3 3"/>
+                  <line x1="24" y1="90" x2="332" y2="90" stroke="#e8e7e6" stroke-dasharray="3 3"/>
+                  <path d="M26 86 C75 82, 120 70, 170 56 C220 42, 275 26, 332 14" fill="none" stroke="#5b21b6" stroke-width="2.2" stroke-linecap="round"/>
+                  <circle cx="332" cy="14" r="3.5" fill="#5b21b6"/>
+                </svg>
+              </div>
+              <div class="metric-tile">
+                <div style="font-size:12px;font-weight:600;margin-bottom:10px;">Participation Overview</div>
+                <div style="display:flex;flex-direction:column;gap:8px;font-size:11px;">
+                  <div><div style="display:flex;justify-content:space-between;"><span>Public Speaking</span><span>Active</span></div><div style="height:6px;background:var(--surface);border-radius:99px;margin-top:3px;"><div style="width:88%;height:100%;background:#5b21b6;border-radius:99px;"></div></div></div>
+                  <div><div style="display:flex;justify-content:space-between;"><span>Debates</span><span>Active</span></div><div style="height:6px;background:var(--surface);border-radius:99px;margin-top:3px;"><div style="width:76%;height:100%;background:#065f46;border-radius:99px;"></div></div></div>
+                  <div><div style="display:flex;justify-content:space-between;"><span>Live Projects</span><span>Active</span></div><div style="height:6px;background:var(--surface);border-radius:99px;margin-top:3px;"><div style="width:66%;height:100%;background:#ea580c;border-radius:99px;"></div></div></div>
+                  <div><div style="display:flex;justify-content:space-between;"><span>Workshops</span><span>Active</span></div><div style="height:6px;background:var(--surface);border-radius:99px;margin-top:3px;"><div style="width:82%;height:100%;background:#1a6fd1;border-radius:99px;"></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="strip-3">
+        <div><strong>Students &mdash;</strong> Leadership skills, CV building &amp; interview prep, live projects, internships, freelancing &amp; latest AI updates.</div>
+        <div><strong>Working Professionals &mdash;</strong> Online &amp; offline networking meetups, domain circles across Engineering, Medical, Law, Finance &amp; Tech.</div>
+        <div><strong>Startups &amp; Builders &mdash;</strong> Funding opportunities, startup summits, pitching competitions, and a global idea testing ground.</div>
+      </div>
+    </div>
+
+    <!-- 3-Step Journey Accordion -->
+    <div class="container-narrow" style="margin-top:88px;">
+      <h2 class="editorial-h2">From finding your voice<br /><span class="muted">to building your future.</span></h2>
+      <p class="editorial-lead">Three progressive stages taking you from hesitant speaker to confident leader.</p>
+    </div>
+
+    <div class="journey-wrap">
+      <div class="journey-row" id="journey-row">
+        <div class="journey-panel active" data-step="0">
+          <img src="assets/gallery/speaking_battle.png" alt="Students practicing public speaking" />
+          <div class="journey-scrim"></div>
+          <span class="journey-pill">01 Discover</span>
+          <div class="journey-body">
+            <h3 style="font-family:var(--font-display);font-size:28px;font-weight:500;margin:0 0 8px;">Find Your Voice</h3>
+            <p style="font-size:14px;color:rgba(255,255,255,0.88);margin:0;">Build confidence through speaking, debates and peer learning.</p>
+          </div>
+          <a href="#initiatives" class="frosted-card journey-prompt"><span>Explore Fluency Batches &amp; Speaking Battles</span><span>&rarr;</span></a>
+        </div>
+
+        <div class="journey-panel" data-step="1">
+          <img src="assets/gallery/hustle_market.png" alt="Students collaborating on live projects" />
+          <div class="journey-scrim"></div>
+          <span class="journey-pill">02 Develop</span>
+          <div class="journey-body">
+            <h3 style="font-family:var(--font-display);font-size:28px;font-weight:500;margin:0 0 8px;">Build Real Skills</h3>
+            <p style="font-size:14px;color:rgba(255,255,255,0.88);margin:0;">Develop practical skills through structured initiatives and live projects.</p>
+          </div>
+          <a href="#projects" class="frosted-card journey-prompt"><span>Research &rarr; Execution &rarr; Review</span><span>&rarr;</span></a>
+        </div>
+
+        <div class="journey-panel" data-step="2">
+          <img src="assets/gallery/meetup_bangalore.png" alt="Global and city community gathering" />
+          <div class="journey-scrim"></div>
+          <span class="journey-pill">03 Connect</span>
+          <div class="journey-body">
+            <h3 style="font-family:var(--font-display);font-size:28px;font-weight:500;margin:0 0 8px;">Connect Globally</h3>
+            <p style="font-size:14px;color:rgba(255,255,255,0.88);margin:0;">Build friendships, professional networks and international connections.</p>
+          </div>
+          <a href="#ecosystem" class="frosted-card journey-prompt"><span>Delhi NCR &bull; Mumbai &bull; Bengaluru &bull; Global</span><span>&rarr;</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. IMPACT AND VERIFIED STATISTICS -->
+  <section class="section-pad section-border reveal" id="impact-stats">
+    <div class="container-narrow">
+      <h2 class="editorial-h2">Verified ecosystem scale.<br /><span class="muted">Built across 45+ Indian campuses.</span></h2>
+      <p class="editorial-lead">Real community reach, national showcases, and hands-on career pathways.</p>
+    </div>
+
+    <div class="container-main">
+      <div class="stats-grid">
+        <div class="card-raised stat-box"><div class="stat-val font-mono-tab" data-count="6000">6,000+</div><div class="stat-lbl">Community Members Pan-India</div></div>
+        <div class="card-raised stat-box"><div class="stat-val font-mono-tab" data-count="45">45+</div><div class="stat-lbl">Campus Chapters &amp; Reach</div></div>
+        <div class="card-raised stat-box"><div class="stat-val">Live Projects</div><div class="stat-lbl">Field Audits, Research &amp; Campus Drives</div></div>
+        <div class="card-raised stat-box"><div class="stat-val">National</div><div class="stat-lbl">Competitions &amp; Case Leagues</div></div>
+        <div class="card-raised stat-box"><div class="stat-val">Internships</div><div class="stat-lbl">&amp; Freelancing Pathways</div></div>
+        <div class="card-raised stat-box"><div class="stat-val">Global Meets</div><div class="stat-lbl">International Monthly Meets</div></div>
+        <div class="card-raised stat-box"><div class="stat-val">Startup Lab</div><div class="stat-lbl">Pitching &amp; Idea Testing Ground</div></div>
+        <div class="card-raised stat-box"><div class="stat-val">AI &amp; Career</div><div class="stat-lbl">AI Updates &amp; Career Readiness</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PROJECTS AND OPPORTUNITIES -->
+  <section class="section-pad section-border reveal" id="projects">
+    <div class="container-narrow">
+      <h2 class="editorial-h2">From classrooms to real-world execution.<br /><span class="muted">Hands-On Live Projects Beyond Textbooks</span></h2>
+      <p class="editorial-lead">Bridging academics and the real corporate world—our vetted pan-India cohorts execute structured on-ground assignments across Indian cities.</p>
+    </div>
+
+    <div class="container-main">
+      <div class="card-raised lp-workspace">
+        <div class="lp-grid">
+          <div style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <span id="lp-badge" style="display:inline-block;padding:4px 10px;border-radius:9999px;font-size:11px;font-weight:600;background:var(--brand-emerald-soft);color:var(--brand-emerald);margin-bottom:10px;">Past Live Project &bull; Pan-India</span>
+              <h3 id="lp-title" style="font-family:var(--font-display);font-size:24px;margin:0 0 10px;">Mystery Audit</h3>
+              <p id="lp-desc" style="font-size:14px;color:var(--ink-muted);margin:0 0 18px;">On-ground customer experience evaluations, branch service-quality checks, and compliance reporting executed seamlessly across multiple Indian cities by trained student &amp; campus observers.</p>
+            </div>
+            <a href="https://wa.me/918383848516?text=Hi!%20I%20would%20like%20to%20explore%20Live%20Project%20Collaborations%20with%20InteractUp." target="_blank" rel="noopener noreferrer" class="btn btn-dark">Explore Live Project Collaborations &rarr;</a>
+          </div>
+
+          <!-- Accurate SVG India Map -->
+          <div style="background:var(--surface);border:1px solid var(--border-light);border-radius:14px;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+            <div class="font-mono-tab" style="width:100%;display:flex;justify-content:space-between;font-size:11px;color:var(--ink-faint);margin-bottom:6px;">
+              <span>PAN-INDIA FOOTPRINT</span><span style="color:var(--brand-emerald);font-weight:600;">45+ Cities</span>
+            </div>
+            <svg id="lp-india-map" viewBox="0 0 260 300" style="width:100%;max-width:225px;height:auto;" role="img" aria-label="Pan-India Live Project Map">
+              <path d="M112 22 L134 26 L146 42 L138 58 L156 72 L176 84 L208 92 L228 112 L218 134 L206 148 L194 166 L168 188 L152 216 L142 246 L124 278 L112 284 L102 258 L88 228 L76 196 L64 166 L48 142 L56 120 L74 102 L86 78 L96 48 Z" fill="#fff" stroke="rgba(38,35,35,0.12)" stroke-width="2"/>
+              <g id="lp-map-pins"></g>
+            </svg>
+          </div>
+
+          <div style="background:var(--surface);border:1px solid var(--border-light);border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div class="font-mono-tab" style="font-size:11px;text-transform:uppercase;color:var(--ink-faint);margin-bottom:10px;">Execution Workflow</div>
+              <ul id="lp-deliverables" style="margin:0;padding-left:18px;font-size:13px;color:var(--ink);display:flex;flex-direction:column;gap:8px;">
+                <li>Structured store &amp; branch experience scorecards</li>
+                <li>Service-quality &amp; SOP compliance checklists</li>
+                <li>Photo-verified audit reports across Tier-1 &amp; Tier-2/3 hubs</li>
+              </ul>
+            </div>
+            <div style="font-size:11px;font-weight:600;color:var(--ink-muted);padding-top:12px;border-top:1px solid var(--border-light);">
+              Research &rarr; Field Execution &rarr; Observation &rarr; Reporting
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lp-tracks" id="lp-tracks"></div>
+    </div>
+  </section>
+
+  <!-- 6. INITIATIVES -->
+  <section class="section-pad section-border reveal" id="initiatives">
+    <div class="container-narrow">
+      <p class="font-mono-tab" style="font-size:11px;font-weight:600;color:var(--brand-violet);text-transform:uppercase;margin:0 0 8px;">13+ Specialized Ecosystems</p>
+      <h2 class="editorial-h2">EVERYTHING UNDER ONE ROOF<br /><span class="muted">built for holistic growth.</span></h2>
+      <p class="editorial-lead">From conquering stage fear and financial valuation to live industry projects and global exchanges—every initiative is built for holistic growth.</p>
+    </div>
+
+    <div class="container-main">
+      <div class="filter-row" id="init-filters">
+        <button type="button" class="filter-pill active" data-filter="all">All Initiatives (13)</button>
+        <button type="button" class="filter-pill" data-filter="soft">Soft Skills &amp; Stage</button>
+        <button type="button" class="filter-pill" data-filter="hard">Hard Skills &amp; Careers</button>
+        <button type="button" class="filter-pill" data-filter="exec">Execution &amp; Startups</button>
+        <button type="button" class="filter-pill" data-filter="well">Wellness &amp; Global</button>
+      </div>
+
+      <div class="bento-grid" id="init-bento"></div>
+      <div class="card-raised dir-card" id="init-directory"></div>
+    </div>
+  </section>
+
+  <!-- 7. COMMUNITY ECOSYSTEM (CAMPUS PARTNERSHIPS & FAQ) -->
+  <section class="section-pad section-border reveal" id="ecosystem">
+    <div class="container-narrow">
+      <h2 class="editorial-h2">Launch an Official InteractUp<br /><span class="muted">College Chapter on Your Campus</span></h2>
+      <p class="editorial-lead">Partner with our National Committees to bring verified campus visibility, student-support R&amp;D, live industry projects, curated internships, and international delegation pathways directly to students.</p>
+    </div>
+
+    <div class="container-main">
+      <div class="card-raised campus-grid">
+        <div style="display:flex;flex-direction:column;gap:8px;" id="campus-steps"></div>
+        <div style="background:var(--surface);border:1px solid var(--border-light);border-radius:14px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <span class="font-mono-tab" id="campus-num" style="font-size:11px;font-weight:700;color:var(--brand-violet);">Benefit 01 / 07</span>
+            <h3 id="campus-title" style="font-family:var(--font-display);font-size:26px;margin:10px 0;">Campus Competitions</h3>
+            <p id="campus-desc" style="font-size:15px;color:var(--ink-muted);line-height:1.6;">Structured campus competitions built to cultivate soft skills, leadership, and future-leader readiness for students across every academic discipline.</p>
+          </div>
+          <div style="padding-top:20px;border-top:1px solid var(--border-light);display:flex;justify-content:flex-end;">
+            <a href="https://wa.me/918383848516?text=Hi!%20We%20would%20like%20to%20request%20InteractUp%20Partner%20Chapter%20details." target="_blank" rel="noopener noreferrer" class="btn btn-dark">Request Partner Chapter Details &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Public Speaking Guide & FAQ -->
+      <div style="margin-top:64px;">
+        <div class="container-narrow" style="margin-bottom:32px;">
+          <h3 class="editorial-h2" style="font-size:28px;">LEARN &amp; PRACTICE PUBLIC SPEAKING GLOBALLY</h3>
+        </div>
+        <div id="faq-list" style="max-width:780px;margin:0 auto;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FINAL CTA -->
+  <section class="section-pad section-border reveal">
+    <div class="container-narrow">
+      <img src="assets/images/logo.png" alt="InteractUp" style="width:44px;height:44px;border-radius:12px;margin:0 auto 20px;background:#fff;padding:4px;box-shadow:0 2px 8px rgba(0,0,0,0.08);" />
+      <h2 class="editorial-h2">Your next chapter starts<br /><span class="muted">with one conversation.</span></h2>
+      <p class="editorial-lead" style="margin-bottom:28px;">Find your community, discover your strengths, and start building something meaningful with InteractUp.</p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
+        <a href="#initiatives" class="btn btn-dark">Find Your Circle &rarr;</a>
+        <a href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener noreferrer" class="btn btn-white">Join Official WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. FOOTER -->
+  <footer class="scenic-footer">
+    <img src="assets/scenes/footer-meadow.jpg" alt="" class="scenic-footer-bg" aria-hidden="true" />
+    <div class="scenic-footer-scrim" aria-hidden="true"></div>
+    <div class="pixel-dissolve" id="footer-pixel-dissolve"></div>
+
+    <div class="footer-wordmark">InteractUp</div>
+
+    <div class="container-wide footer-bar">
+      <div style="max-width:420px;">
+        <div style="display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:9999px;background:rgba(0,0,0,0.36);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.22);font-size:11px;margin-bottom:8px;">
+          <img src="assets/images/logo.png" alt="" style="width:16px;height:16px;border-radius:4px;background:#fff;" />
+          <span>INTERACT UP &bull; 100% Free Global Community</span>
+        </div>
+        <p style="font-size:12px;margin:0 0 6px;color:rgba(255,255,255,0.9);">A global community of student builders and creative minds, upskilling, networking, and growing beyond limits.</p>
+        <p style="font-size:11px;margin:0;color:rgba(255,255,255,0.75);">&copy; 2026 InteractUp Community. All rights reserved. Created for students and builders.</p>
+      </div>
+
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:14px;">
+        <div style="display:flex;gap:8px;">
+          <a href="https://www.linkedin.com/company/interactup/" target="_blank" rel="noopener noreferrer" class="btn btn-white" style="height:34px;padding:0 12px;font-size:12px;">LinkedIn</a>
+          <a href="https://www.instagram.com/interactup/" target="_blank" rel="noopener noreferrer" class="btn btn-white" style="height:34px;padding:0 12px;font-size:12px;">Instagram</a>
+          <a href="https://wa.me/918383848516" target="_blank" rel="noopener noreferrer" class="btn btn-white" style="height:34px;padding:0 12px;font-size:12px;">Chat on WhatsApp</a>
+        </div>
+        <nav class="footer-links" aria-label="Footer Navigation">
+          <a href="#community-purpose">About</a>
+          <a href="#initiatives">Initiatives</a>
+          <a href="#projects">Live Projects</a>
+          <a href="#ecosystem">Campus Chapters</a>
+          <a href="#impact-stats">Impact</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Initiative Detail Modal -->
+  <div class="modal-backdrop" id="init-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px;">
+        <div>
+          <span id="modal-tag" style="font-size:11px;font-weight:600;color:var(--brand-violet);"></span>
+          <h3 id="modal-title" style="font-family:var(--font-display);font-size:24px;margin:4px 0 0;"></h3>
+        </div>
+        <button type="button" id="modal-close" aria-label="Close" style="width:34px;height:34px;border-radius:8px;border:1px solid var(--border-light);background:var(--surface);cursor:pointer;">&#10005;</button>
+      </div>
+      <img id="modal-img" src="" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:16px;" />
+      <p id="modal-desc" style="font-size:14px;color:var(--ink-muted);line-height:1.6;margin:0 0 20px;"></p>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button type="button" id="modal-close-btn" class="btn btn-white">Close</button>
+        <a id="modal-apply" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-dark">Join / Apply Now &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Pixel-mosaic dissolve builder
+      function buildDissolve(el, reverse) {
+        if (!el) return;
+        const rows = [
+          [1,0,1,0,0,1,0,0,1,1,0,1,0,0,1,0,1,0,0,1,0,1,0,0],
+          [1,1,0,1,1,0,1,0,1,0,1,1,1,0,0,1,1,1,0,1,1,0,1,1],
+          [1,1,1,1,0,1,1,1,1,1,1,0,1,1,1,1,0,1,1,1,1,1,1,1]
+        ];
+        const seq = reverse ? rows.slice().reverse() : rows;
+        seq.forEach(function (cols) {
+          const r = document.createElement('div');
+          r.className = 'pixel-row';
+          cols.forEach(function (filled) {
+            const c = document.createElement('div');
+            c.className = 'pixel-cell';
+            if (filled) c.style.backgroundColor = 'var(--surface)';
+            r.appendChild(c);
+          });
+          el.appendChild(r);
+        });
+      }
+      buildDissolve(document.getElementById('hero-pixel-dissolve'), false);
+      buildDissolve(document.getElementById('footer-pixel-dissolve'), true);
+
+      // 2. Sticky Header Scroll State + Mobile Drawer
+      const header = document.getElementById('site-header');
+      const headerCta = document.getElementById('header-cta');
+      function onScroll() {
+        const scrolled = window.scrollY > 420;
+        header.classList.toggle('scrolled', scrolled);
+        if (headerCta) {
+          headerCta.className = scrolled ? 'btn btn-dark header-cta-desktop' : 'btn btn-white header-cta-desktop';
+        }
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      const drawer = document.getElementById('mobile-drawer');
+      document.getElementById('open-drawer').addEventListener('click', function () {
+        drawer.classList.add('open');
+        drawer.setAttribute('aria-hidden', 'false');
+      });
+      document.getElementById('close-drawer').addEventListener('click', function () {
+        drawer.classList.remove('open');
+        drawer.setAttribute('aria-hidden', 'true');
+      });
+      document.querySelectorAll('.drawer-link').forEach(function (a) {
+        a.addEventListener('click', function () { drawer.classList.remove('open'); });
+      });
+
+      // 3. Workspace Sidebar Switcher
+      document.querySelectorAll('#workspace-nav .mac-nav-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('#workspace-nav .mac-nav-btn').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          document.getElementById('ws-greeting').textContent = 'Good morning, InteractUp \u2014 ' + btn.getAttribute('data-ws');
+        });
+      });
+
+      // 4. Three-Step Journey Accordion
+      document.querySelectorAll('#journey-row .journey-panel').forEach(function (panel) {
+        panel.addEventListener('click', function () {
+          document.querySelectorAll('#journey-row .journey-panel').forEach(function (p) { p.classList.remove('active'); });
+          panel.classList.add('active');
+        });
+      });
+
+      // 5. Live Projects 6-Track Switcher
+      const hubCoords = {
+        'Delhi NCR': { x: 118, y: 74, dx: 7, dy: 3, anchor: 'start' },
+        'Mumbai': { x: 74, y: 174, dx: -7, dy: 3, anchor: 'end' },
+        'Pune': { x: 88, y: 190, dx: 7, dy: 8, anchor: 'start' },
+        'Bengaluru': { x: 114, y: 242, dx: -7, dy: 4, anchor: 'end' },
+        'Kolkata': { x: 204, y: 146, dx: 7, dy: 3, anchor: 'start' },
+        'Tier-2/3 Hubs': { x: 132, y: 126, dx: 0, dy: -8, anchor: 'middle' },
+        'Hyderabad': { x: 128, y: 196, dx: 7, dy: 3, anchor: 'start' },
+        'Chennai': { x: 144, y: 242, dx: 7, dy: 4, anchor: 'start' }
+      };
+      const tracks = [
+        { title: 'Mystery Audit', badge: 'Past Live Project \u2022 Pan-India', short: 'Pan-India store, branch & customer experience audits.', desc: 'On-ground customer experience evaluations, branch service-quality checks, and compliance reporting executed seamlessly across multiple Indian cities by trained student & campus observers.', locs: ['Delhi NCR', 'Mumbai', 'Pune', 'Bengaluru', 'Kolkata', 'Tier-2/3 Hubs'], deliv: ['Structured store & branch experience scorecards', 'Service-quality & SOP compliance checklists', 'Photo-verified audit reports across Tier-1 & Tier-2/3 hubs'] },
+        { title: 'Fixed Asset Audit', badge: 'Field Operations \u2022 Enterprise', short: 'Physical asset verification, tagging & location reconciliation.', desc: 'Systematic on-site physical verification of enterprise assets, barcode/QR tagging, condition grading, and location-to-register reconciliation.', locs: ['Delhi NCR', 'Mumbai', 'Pune', 'Bengaluru', 'Hyderabad'], deliv: ['Asset register vs. physical floor reconciliation', 'Asset tagging & serial verification logs', 'Exception & depreciation readiness summary'] },
+        { title: 'Stock Audit', badge: 'Supply Chain \u2022 Retail', short: 'Warehouse & retail physical inventory verification.', desc: 'High-accuracy physical stock counts, SKU variance checks, and warehouse-to-retail shelf audits across regional distribution points.', locs: ['Delhi NCR', 'Mumbai', 'Kolkata', 'Chennai', 'Tier-2/3 Hubs'], deliv: ['SKU-level physical count & variance sheets', 'Shelf-life & damage inspection reports', 'Rapid multi-city parallel count execution'] },
+        { title: 'Pan-India Market & Youth Research', badge: 'Primary Research \u2022 45+ Cities', short: 'Primary field surveys, retail checks & youth consumer insights.', desc: 'Deep primary field surveys, competitor price/placement checks, and structured Gen-Z & campus consumer interviews across diverse academic streams.', locs: ['Delhi NCR', 'Mumbai', 'Pune', 'Bengaluru', 'Kolkata', 'Tier-2/3 Hubs'], deliv: ['Structured quantitative & qualitative survey datasets', 'Retail visibility & pricing intelligence', 'Campus sentiment & adoption synthesis'] },
+        { title: 'Campus Activation & Youth Awareness', badge: 'Campus Network \u2022 45+ Chapters', short: '45+ campus outreach, product launches & brand awareness drives.', desc: 'End-to-end university outreach, interactive product launch booths, student engagement activations, and high-trust peer awareness drives.', locs: ['Delhi NCR', 'Mumbai', 'Pune', 'Bengaluru', 'Kolkata', 'Tier-2/3 Hubs'], deliv: ['On-campus experiential booths & workshops', 'Verified student signups & feedback loops', 'Post-activation reach & engagement analytics'] },
+        { title: 'Corporate Collaborations & Competitions', badge: 'Corporate & Case Leagues', short: 'Custom corporate collaborations, case leagues & managed competitions.', desc: 'Custom-designed national case competitions, live problem-solving sprints, and managed student challenges connecting brands with top talent.', locs: ['Delhi NCR', 'Mumbai', 'Bengaluru', 'Kolkata', 'Hyderabad'], deliv: ['End-to-end case league design & adjudication', 'Curated finalist cohorts for hiring & internships', 'National digital & campus co-branding'] }
+      ];
+      const tracksEl = document.getElementById('lp-tracks');
+      const mapPinsEl = document.getElementById('lp-map-pins');
+      function renderTrack(idx) {
+        const t = tracks[idx];
+        document.getElementById('lp-badge').textContent = t.badge;
+        document.getElementById('lp-title').textContent = t.title;
+        document.getElementById('lp-desc').textContent = t.desc;
+        const ul = document.getElementById('lp-deliverables');
+        ul.innerHTML = t.deliv.map(function (d) { return '<li>' + d + '</li>'; }).join('');
+        if (mapPinsEl) {
+          mapPinsEl.innerHTML = t.locs.map(function (name) {
+            const p = hubCoords[name];
+            if (!p) return '';
+            return '<g><circle cx="' + p.x + '" cy="' + p.y + '" r="6" fill="rgba(91,33,182,0.16)"/><circle cx="' + p.x + '" cy="' + p.y + '" r="3" fill="#5b21b6"/><text x="' + (p.x + p.dx) + '" y="' + (p.y + p.dy) + '" text-anchor="' + p.anchor + '" font-size="8.5" font-weight="600" fill="#171717">' + name + '</text></g>';
+          }).join('');
+        }
+        tracksEl.querySelectorAll('.lp-track-btn').forEach(function (b, i) { b.classList.toggle('active', i === idx); });
+      }
+      renderTrack(0);
+      tracks.forEach(function (t, i) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'lp-track-btn' + (i === 0 ? ' active' : '');
+        b.innerHTML = '<div class="font-mono-tab" style="font-size:11px;font-weight:700;color:var(--brand-violet);margin-bottom:4px;">0' + (i + 1) + '</div><div style="font-family:var(--font-display);font-size:14px;font-weight:700;margin-bottom:4px;">' + t.title + '</div><div style="font-size:12px;color:var(--ink-muted);">' + t.short + '</div>';
+        b.addEventListener('click', function () { renderTrack(i); });
+        tracksEl.appendChild(b);
+      });
+
+      // 6. 13 Initiatives Bento + Directory
+      const initiatives = [
+        { id: 'core-community', name: 'Core Student Community', sub: 'Mock Interviews & Contests', group: 'soft', cost: 'Free', img: 'assets/initiatives/core-community.jpg', url: 'https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0', desc: 'Mock interviews, national speaking competitions, and peer learning across every academic stream to build real-world confidence.', wide: true },
+        { id: 'fluency-sessions', name: 'Fluency & Weekend Sessions', sub: 'Soft & Interpersonal Skills', group: 'soft', cost: '100% Free', img: 'assets/initiatives/fluency.jpg', url: 'https://forms.gle/SZy3e6jAoV2F4b1NA', desc: 'Weekly certified fluency batches, impromptu debates, and interpersonal skill circles designed to eliminate stage fear—100% free.' },
+        { id: 'mind-nutrients', name: 'Mind Nutrients', sub: 'Valuations, AI & Strategy', group: 'hard', cost: 'Invite Only', img: 'assets/initiatives/mind-nutrients.jpg', url: 'https://forms.gle/HPDf9FKAobU9k91t7', desc: 'Invite-only peer sessions teaching hard skills including financial valuations, latest AI updates, AI tools, and practical business strategy.' },
+        { id: 'live-projects', name: 'Live Projects', sub: 'Audits, Research & Corporate', group: 'exec', cost: 'Cohort-Based', img: 'assets/initiatives/live-projects.jpg', url: 'https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0', desc: 'Multi-city industry assignments including stock audits, mystery & fixed asset audits, market research, and direct corporate collaborations.', wide: true },
+        { id: 'startup-group', name: 'Start-Up Group', sub: 'Funding Expos & Summits', group: 'exec', cost: 'Free', img: 'assets/initiatives/startup-group.jpg', url: 'https://wa.me/918383848516', desc: 'Founder ecosystem connecting early-stage startups with funding expos, venture capital pathways, pitch arenas, and business exposure.', wide: true },
+        { id: 'interactup-international', name: 'InteractUp International', sub: 'Global Delegates & Summits', group: 'well', cost: 'Free', img: 'assets/initiatives/interactup-international.jpg', url: 'https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0', desc: 'Monthly international youth conferences uniting delegates across countries for global dialogue, summits, and cross-border exchanges.' },
+        { id: 'professionals', name: 'InteractUp Professionals', sub: 'Networking & Career Moves', group: 'hard', cost: 'Free', img: 'assets/initiatives/professionals.jpg', url: 'https://forms.gle/VrsZXdP883nYTSEh6', desc: 'Cross-industry networking meetups where working professionals and leaders share job opportunities, referrals, transitions, and insights.' },
+        { id: 'inspire-talk', name: 'InspireTalk (Leadership)', sub: 'Leaders & Founders', group: 'hard', cost: 'Free', img: 'assets/initiatives/inspire-talk.jpg', url: 'https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0', desc: 'Exclusive speaker sessions where industry leaders, VPs, and founders share candid execution playbooks and career lessons.' },
+        { id: 'theatre-group', name: 'Theatre Group', sub: 'Stage Acting & Expression', group: 'soft', cost: 'Free', img: 'assets/initiatives/theatre-group.jpg', url: 'https://forms.gle/PW6s6u4vn4RMKpxs8', desc: 'Expressive stage acting, storytelling, and scriptwriting collectives that build vocal projection and natural stage presence.' },
+        { id: 'linkedin-branding', name: 'LinkedIn Personal Branding', sub: 'Profile & Audience Growth', group: 'hard', cost: 'Mastermind', img: 'assets/initiatives/linkedin-branding.jpg', url: 'https://lnkd.in/dD9iUi76', desc: 'Structured profile optimization, organic LinkedIn reach growth, CV reviews, and collaborative professional visibility.' },
+        { id: 'blueprint-syndicate', name: 'Blueprint Syndicate', sub: 'Build & Test New Ideas', group: 'exec', cost: 'Free Partner', img: 'assets/initiatives/blueprint-syndicate.jpg', url: 'https://forms.gle/HYiU5XBBmQqhFTzx6', desc: 'Collaborative innovation syndicate where builders design business models, prototype concepts, and test new ideas live.' },
+        { id: 'connect-circle', name: 'Connect Circle', sub: 'Friendships & Wellbeing', group: 'well', cost: 'Free', img: 'assets/initiatives/connect-circle.jpg', url: 'https://forms.gle/EJ5njy2RpcLyCZdo7', desc: 'Warm, supportive peer circles where strangers become real friends—helping members beat stress, isolation, and loneliness.' },
+        { id: 'interactup-social', name: 'InteractUp Social', sub: 'Schools & Community Care', group: 'well', cost: 'Free Impact', img: 'assets/initiatives/interactup-social.jpg', url: 'https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0', desc: 'Grassroots social welfare drives across schools and local communities delivering education support and civic impact.' }
+      ];
+
+      const bentoEl = document.getElementById('init-bento');
+      const dirEl = document.getElementById('init-directory');
+      const modal = document.getElementById('init-modal');
+
+      function openInitModal(item) {
+        document.getElementById('modal-tag').textContent = item.sub + ' \u2022 ' + item.cost;
+        document.getElementById('modal-title').textContent = item.name;
+        document.getElementById('modal-img').src = item.img;
+        document.getElementById('modal-desc').textContent = item.desc;
+        document.getElementById('modal-apply').href = item.url;
+        modal.classList.add('open');
+      }
+      document.getElementById('modal-close').addEventListener('click', function () { modal.classList.remove('open'); });
+      document.getElementById('modal-close-btn').addEventListener('click', function () { modal.classList.remove('open'); });
+      modal.addEventListener('click', function (e) { if (e.target === modal) modal.classList.remove('open'); });
+
+      function renderInitiatives(filter) {
+        bentoEl.innerHTML = '';
+        dirEl.innerHTML = '';
+        const list = filter === 'all' ? initiatives.slice(0, 6) : initiatives.filter(function (i) { return i.group === filter; });
+        list.forEach(function (item) {
+          const card = document.createElement('div');
+          card.className = 'card-raised card-interactive bento-card' + (filter === 'all' && item.wide ? ' bento-wide' : '');
+          card.innerHTML = '<div><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:8px;"><span style="padding:2px 8px;border-radius:6px;background:#fff;border:1px solid var(--border-light);color:var(--ink-muted);">' + item.sub + '</span><span class="font-mono-tab" style="color:var(--brand-emerald);font-weight:600;">' + item.cost + '</span></div><h3 style="font-family:var(--font-display);font-size:20px;font-weight:600;margin:0 0 6px;">' + item.name + '</h3><p style="font-size:13px;color:var(--ink-muted);margin:0;">' + item.desc + '</p></div><div class="bento-frame"><div class="bento-img-wrap"><img src="' + item.img + '" alt="' + item.name + '" loading="lazy"/></div></div>';
+          card.addEventListener('click', function () { openInitModal(item); });
+          bentoEl.appendChild(card);
+        });
+
+        if (filter === 'all') {
+          dirEl.style.display = 'block';
+          dirEl.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--border-light);margin-bottom:8px;"><strong style="font-family:var(--font-display);font-size:17px;">More Specialized Initiatives</strong><span class="font-mono-tab" style="font-size:11px;color:var(--ink-faint);">7 Ecosystems</span></div>';
+          initiatives.slice(6).forEach(function (item, idx) {
+            const row = document.createElement('button');
+            row.type = 'button';
+            row.className = 'dir-row';
+            row.innerHTML = '<div><span class="font-mono-tab" style="font-size:11px;color:var(--ink-faint);margin-right:10px;">' + String(idx + 7).padStart(2, '0') + '</span><strong style="font-size:15px;">' + item.name + '</strong> <span style="font-size:11px;color:var(--ink-muted);margin-left:6px;">' + item.sub + '</span><div style="font-size:13px;color:var(--ink-muted);margin-top:4px;">' + item.desc + '</div></div><span class="font-mono-tab" style="font-size:12px;color:var(--brand-emerald);font-weight:600;flex-shrink:0;">' + item.cost + ' &rarr;</span>';
+            row.addEventListener('click', function () { openInitModal(item); });
+            dirEl.appendChild(row);
+          });
+        } else {
+          dirEl.style.display = 'none';
+        }
+      }
+      renderInitiatives('all');
+
+      document.querySelectorAll('#init-filters .filter-pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('#init-filters .filter-pill').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          renderInitiatives(btn.getAttribute('data-filter'));
+        });
+      });
+
+      // 7. Campus Partnerships 7 Benefits
+      const benefits = [
+        { n: '01', t: 'Campus Competitions', d: 'Structured campus competitions built to cultivate soft skills, leadership, and future-leader readiness for students across every academic discipline.' },
+        { n: '02', t: 'Research & Development (R&D) Integration', d: 'InteractUp continuously researches new skill workflows; campus management can collaborate in R&D and deploy proven student-support techniques on campus.' },
+        { n: '03', t: 'Campus Live Projects', d: 'Industry live projects brought directly to campus, tailored to campus requirements for measurable student impact and elevated campus visibility.' },
+        { n: '04', t: 'Campus Internships', d: 'Curated internship pathways aligned to campus schedules and student specializations across Engineering, Medical, Law, Management, Commerce, and Arts.' },
+        { n: '05', t: 'International Delegation Exposure', d: 'InteractUp International hosts monthly meets with global delegates; selected campus students receive exclusive international delegation opportunities.' },
+        { n: '06', t: 'Campus Immersion Programs', d: 'Structured immersion programs, including flagship cohorts like the New Delhi Edition, hosted for partner campuses and student delegates.' },
+        { n: '07', t: 'Many Other Evolving Benefits', d: 'Many other benefits that come up from time to time, given to and disclosed directly to official partner colleges as new national initiatives, summits, and opportunities roll out.' }
+      ];
+      const campusSteps = document.getElementById('campus-steps');
+      benefits.forEach(function (b, idx) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'campus-step' + (idx === 0 ? ' active' : '');
+        btn.innerHTML = '<span class="font-mono-tab" style="opacity:0.7;">' + b.n + '</span><span>' + b.t + '</span>';
+        btn.addEventListener('click', function () {
+          campusSteps.querySelectorAll('.campus-step').forEach(function (s, i) { s.classList.toggle('active', i === idx); });
+          document.getElementById('campus-num').textContent = 'Benefit ' + b.n + ' / 07';
+          document.getElementById('campus-title').textContent = b.t;
+          document.getElementById('campus-desc').textContent = b.d;
+        });
+        campusSteps.appendChild(btn);
+      });
+
+      // 8. FAQ Accordion
+      const faqs = [
+        { q: 'Q1. How can I practice public speaking online for free on InteractUp?', a: 'Start immediately inside our free 30-Second Speaker Booth for instant speaking diagnostics, then join weekly Fluency Batches, Turncoat debates, extempore battles, and InteractUp International meets at zero cost.' },
+        { q: 'Q2. Can students and working professionals anywhere in the world join?', a: 'Yes. Alongside 45+ campus chapters across India, InteractUp International hosts online monthly global meets and open speaking cohorts so participants worldwide can speak, network, and collaborate across time zones.' },
+        { q: 'Q3. How does InteractUp help overcome stage fear and speaking anxiety?', a: 'InteractUp pairs supportive peer-led Connect Circles with progressive live speaking rounds (JAM, Debate, Mock Press, Storytelling, Theatre) and instant pace and filler-word feedback so hesitant talkers build real stage presence step by step.' },
+        { q: 'Q4. How can universities or companies partner with InteractUp?', a: 'Universities can launch an official InteractUp College Chapter for competitions, skill research, internships, and international delegations, while companies collaborate on national events, youth engagement, market research, and Pan-India live audits.' }
+      ];
+      const faqList = document.getElementById('faq-list');
+      faqs.forEach(function (f, i) {
+        const item = document.createElement('div');
+        item.className = 'card-raised faq-item' + (i === 0 ? ' open' : '');
+        item.innerHTML = '<button type="button" class="faq-btn"><span>' + f.q + '</span><span>&#9662;</span></button><div class="faq-ans">' + f.a + '</div>';
+        item.querySelector('.faq-btn').addEventListener('click', function () { item.classList.toggle('open'); });
+        faqList.appendChild(item);
+      });
+
+      // 9. Scroll Reveal Observer
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.05 });
+      document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
+    })();
+  </script>
+</body>
+</html>
