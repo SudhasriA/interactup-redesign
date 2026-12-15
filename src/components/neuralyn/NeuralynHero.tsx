@@ -61,9 +61,9 @@ export function NeuralynHero() {
       {/* Subtle Top Luminosity Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[420px] rounded-full opacity-25 blur-3xl"
+        className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[420px] rounded-full opacity-20 blur-3xl"
         style={{
-          background: 'radial-gradient(circle, rgba(167,139,250,0.22) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(59,130,246,0.18) 0%, transparent 70%)',
         }}
       />
 

@@ -44,36 +44,36 @@ export default function ThemeSpecularButton({
   const themeProps = isNight
     ? isPrimary
       ? {
-          tint: '#F5F6F8',
-          tintOpacity: 0.94,
-          textColor: '#07080B',
-          lineColor: '#E2C799',
-          baseColor: '#A9B0B8',
+          tint: '#f1f5f9',
+          tintOpacity: 0.96,
+          textColor: '#03060f',
+          lineColor: '#bfdbfe',
+          baseColor: '#93c5fd',
           blur: 8,
         }
       : {
-          tint: '#1E2229',
-          tintOpacity: 0.55,
-          textColor: '#F5F6F8',
-          lineColor: '#E2C799',
-          baseColor: '#4A5563',
+          tint: '#0b1834',
+          tintOpacity: 0.72,
+          textColor: '#f1f5f9',
+          lineColor: '#60a5fa',
+          baseColor: '#3b82f6',
           blur: 10,
         }
     : isPrimary
       ? {
-          tint: '#3D2624',
-          tintOpacity: 0.95,
-          textColor: '#FAF5ED',
-          lineColor: '#F2D8D5',
-          baseColor: '#B4726A',
+          tint: '#0f172a',
+          tintOpacity: 0.96,
+          textColor: '#ffffff',
+          lineColor: '#93c5fd',
+          baseColor: '#1e293b',
           blur: 8,
         }
       : {
-          tint: '#FAF5ED',
-          tintOpacity: 0.55,
-          textColor: '#3D2624',
-          lineColor: '#B4726A',
-          baseColor: '#C88A82',
+          tint: '#ffffff',
+          tintOpacity: 0.78,
+          textColor: '#0f172a',
+          lineColor: '#94a3b8',
+          baseColor: '#cbd5e1',
           blur: 10,
         };
 

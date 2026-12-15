@@ -1,12 +1,28 @@
+@property --sb-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes specularOrbit {
+  to {
+    --sb-angle: 360deg;
+  }
+}
+
 .specular-button {
   --sb-radius: 18px;
   --sb-tint: #ffffff;
   --sb-tint-opacity: 0.04;
   --sb-blur: 0px;
   --sb-text-color: #f5f5f5;
+  --sb-line-color: #93c5fd;
+  --sb-base-color: #475569;
+  --sb-angle: 20deg;
 
   position: relative;
   isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -26,7 +42,44 @@
   cursor: pointer;
   outline: none;
   -webkit-tap-highlight-color: transparent;
-  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease;
+}
+
+/* Orbiting Specular Rim Border (matches original WebGL rim streak, zero WebGL) */
+.specular-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--sb-angle),
+    color-mix(in srgb, var(--sb-base-color) 45%, transparent) 0deg,
+    var(--sb-line-color) 32deg,
+    color-mix(in srgb, var(--sb-base-color) 45%, transparent) 72deg,
+    color-mix(in srgb, var(--sb-base-color) 35%, transparent) 180deg,
+    color-mix(in srgb, var(--sb-line-color) 55%, transparent) 208deg,
+    color-mix(in srgb, var(--sb-base-color) 45%, transparent) 248deg,
+    color-mix(in srgb, var(--sb-base-color) 45%, transparent) 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: specularOrbit 6s linear infinite;
+}
+
+.specular-button:hover:not(:disabled)::before {
+  animation-duration: 2.6s;
+}
+
+.specular-button:hover:not(:disabled) {
+  box-shadow:
+    0 0 18px -6px color-mix(in srgb, var(--sb-line-color) 40%, transparent),
+    0 12px 26px -14px rgba(0, 0, 0, 0.55);
 }
 
 .specular-button:active {
@@ -78,4 +131,10 @@
   display: inline-flex;
   align-items: center;
   gap: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .specular-button::before {
+    animation: none;
+  }
 }

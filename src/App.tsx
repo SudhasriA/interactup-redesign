@@ -26,7 +26,7 @@ import { CommitteeAndCharterSection } from './components/CommitteeAndCharterSect
 import { StartupNutrientsPortal } from './components/StartupNutrientsPortal';
 import { NeuralynFinalCtaAndFooter } from './components/neuralyn/NeuralynFinalCtaAndFooter';
 import { ModalsAndPortals } from './components/ModalsAndPortals';
-import Galaxy from './components/Galaxy.jsx';
+import ColorBends from './components/ColorBends';
 
 export function App() {
   const [theme, setTheme] = useState<'night' | 'day'>(() => {
@@ -74,6 +74,7 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.classList.toggle('dark', theme === 'night');
     try {
       localStorage.setItem('interactup_theme_mode', theme);
     } catch {
@@ -117,25 +118,33 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen text-[var(--ink)] selection:bg-[#2F3245] selection:text-white">
-        {/* React Bits WebGL2 Galaxy Background matched to Deep Navy -> Arctic Haze palette */}
+        {/* Smoothly flowing Silk Background (fallback + base) */}
+        <div className="silk-bg" aria-hidden="true" />
+        {/* React Bits ColorBends WebGL Silk Waves (single mobile-safe context) */}
         <div className="fixed inset-0 z-0 pointer-events-none" aria-hidden="true">
-          <Galaxy
-            density={1}
-            glowIntensity={0.25}
-            flareIntensity={0.75}
-            starSpeed={0.5}
-            mouseRepulsion
-            clickWarp
-            transparent
-            lightMode={theme === 'day'}
-            opacity={theme === 'day' ? 0.32 : 0.72}
-            starColors={
+          <ColorBends
+            colors={
               theme === 'night'
-                ? ['#FFFFFF', '#E2C799', '#A9B0B8', '#4A5563']
-                : ['#6E4E4A', '#9C7B76', '#B4726A', '#C88A82']
+                ? ['#03091a', '#0a2463', '#1e40af', '#38bdf8']
+                : ['#dbeafe', '#e0e7ff', '#cbd5e1', '#f1f5f9']
             }
+            rotation={90}
+            autoRotate={4}
+            speed={0.18}
+            scale={1.1}
+            frequency={1}
+            warpStrength={1}
+            mouseInfluence={0.85}
+            parallax={0.4}
+            noise={0.08}
+            iterations={1}
+            intensity={theme === 'night' ? 1.05 : 0.75}
+            bandWidth={theme === 'night' ? 6 : 7}
+            transparent
           />
         </div>
+        {/* Mild Galaxy-like Stars Background (calm drift, mobile-safe) */}
+        <div className="starfield-layer" aria-hidden="true" />
 
         <NeuralynNavbar
           theme={theme}

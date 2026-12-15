@@ -67,14 +67,14 @@ export function NeuralynNavbar({
       style={{ backgroundColor: 'var(--glass-bg-strong)' }}
     >
       {/* Top Action Row */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
-        <a href="#top" className="flex items-center gap-2.5 shrink-0">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2">
+        <a href="#top" className="flex items-center gap-2 shrink-0">
           <img
             src="/assets/images/logo.png"
             alt="InteractUp Official Logo"
-            className="w-7 h-7 rounded-md object-contain bg-white p-0.5 ring-1 ring-black/10"
+            className="w-6 h-6 sm:w-7 sm:h-7 rounded-md object-contain bg-white p-0.5 ring-1 ring-black/10"
           />
-          <span className="text-lg sm:text-xl font-bold tracking-tight text-[var(--ink)]">
+          <span className="text-base sm:text-xl font-bold tracking-tight text-[var(--ink)]">
             InteractUp
           </span>
         </a>
@@ -85,16 +85,16 @@ export function NeuralynNavbar({
             type="button"
             onClick={onToggleTheme}
             aria-label={theme === 'night' ? 'Switch to Day Mode' : 'Switch to Night Mode'}
-            className="cta-light inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold cursor-pointer"
+            className="cta-light inline-flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold cursor-pointer"
           >
             {theme === 'night' ? (
               <>
-                <Sun className="w-3.5 h-3.5 text-amber-400" />
+                <Sun className="w-3.5 h-3.5 text-sky-400" />
                 <span>Day</span>
               </>
             ) : (
               <>
-                <Moon className="w-3.5 h-3.5 text-indigo-600" />
+                <Moon className="w-3.5 h-3.5 text-blue-700" />
                 <span>Night</span>
               </>
             )}
@@ -179,10 +179,10 @@ export function NeuralynNavbar({
             hoverEffect="fill"
             indicator="dot"
             collapse="never"
-            barColor={isNight ? 'rgba(10, 11, 13, 0.78)' : 'rgba(249, 242, 234, 0.84)'}
-            textColor={isNight ? '#F5F6F8' : '#3D2624'}
-            highlightColor={isNight ? '#E2C799' : '#3D2624'}
-            highlightTextColor={isNight ? '#07080B' : '#FAF5ED'}
+            barColor={isNight ? 'rgba(6, 14, 32, 0.82)' : 'rgba(255, 255, 255, 0.86)'}
+            textColor={isNight ? '#f1f5f9' : '#0f172a'}
+            highlightColor={isNight ? '#60a5fa' : '#0f172a'}
+            highlightTextColor={isNight ? '#03060f' : '#ffffff'}
             ariaLabel="All InteractUp Sections"
           />
         </div>
